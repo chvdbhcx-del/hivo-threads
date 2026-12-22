@@ -11,6 +11,8 @@ Up to 30 accounts, each with its own sign-in and its own proxy or WireGuard.</p>
 
 <p align="center"><img src="docs/screens/desktop-main.png" width="100%" alt="Hivo Threads on Windows: the account strip on the left, the Threads feed on the right"></p>
 
+<p align="center"><img src="docs/screens/desktop-welcome.png" width="100%" alt="The welcome screen on the first start"></p>
+
 <p align="center"><img src="docs/screens/grid-desktop-main.png" width="100%" alt="A new account with a proxy, proxies and WireGuard, the exit pool, the dark theme"></p>
 
 <sub>Screenshots are from demo mode: accounts, posts and proxy addresses are made up, and the feed is a drawing. The app shows the real site there. The interface is in Russian.</sub>

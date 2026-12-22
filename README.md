@@ -29,6 +29,8 @@
 
 <p align="center"><img src="docs/screens/desktop-main.png" width="100%" alt="Hivo Threads на Windows: полоса аккаунтов слева, лента Threads справа"></p>
 
+<p align="center"><img src="docs/screens/desktop-welcome.png" width="100%" alt="Приветственное окно при первом запуске"></p>
+
 <p align="center"><img src="docs/screens/grid-desktop-main.png" width="100%" alt="Новый аккаунт с прокси, прокси и WireGuard, пул VPN и прокси, тёмная тема"></p>
 
 <sub>Скриншоты в демо-режиме: аккаунты, посты и адреса прокси выдуманные. На месте Threads нарисована похожая лента, в приложении там открывается настоящий сайт. Окно 1440×900.</sub>
