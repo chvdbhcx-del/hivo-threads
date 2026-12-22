@@ -226,9 +226,9 @@ window.hvDialog = ({ title, text = '', ok = 'OK', cancel = 'Отмена', dange
 });
 // Installing restarts the app: one wording for the rail tile and the settings button.
 window.hvAskInstall = (u) => hvDialog({
-  title: `Скачать Hivo Threads ${u.version}?`,
-  text: `Сборка ${u.build}. В браузере откроется страница выпуска: скачайте HivoThreads-setup.exe и запустите. Аккаунты и входы сохранятся.`,
-  ok: 'Открыть страницу',
+  title: `Установить Hivo Threads ${u.version}?`,
+  text: `Сборка ${u.build}. Приложение закроется и откроется снова. Входы в аккаунты сохранятся.`,
+  ok: 'Установить',
 });
 
 // ---- «Блокировка»: a password field with «Показать», used by the lock page (lock.js) and the settings (lockset.js) ----

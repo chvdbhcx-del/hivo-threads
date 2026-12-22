@@ -1,0 +1,32 @@
+# By hand, after a release: does an installed older release update itself to the newest one?
+name: Update check
+
+on:
+  workflow_dispatch:
+    inputs:
+      from:
+        description: Tag of the older release to start from
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Update the older release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FROM: ${{ inputs.from }}
+        run: |
+          gh release download $env:FROM --repo $env:GITHUB_REPOSITORY --pattern HivoThreads-setup.exe --dir dl
+          if ($LASTEXITCODE) { exit 1 }
+          $newest = gh release view --repo $env:GITHUB_REPOSITORY --json tagName --jq .tagName
+          $n = { param($t) [int]($t -replace '^.*-build\.', '') }
+          ./.github/update-check.ps1 -Setup dl/HivoThreads-setup.exe -From (& $n $env:FROM) -To (& $n $newest)

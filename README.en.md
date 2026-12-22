@@ -19,7 +19,7 @@ Up to 30 accounts, each with its own sign-in and its own proxy or WireGuard.</p>
 
 ## Download
 
-Windows 10/11 x64: [HivoThreads-setup.exe](https://github.com/chvdbhcx-del/hivo-threads/releases/latest/download/HivoThreads-setup.exe). The installer is not signed: if SmartScreen warns, choose "More info", then "Run anyway". It installs for the current user, no administrator rights needed.
+Windows 10/11 x64: [HivoThreads-setup.exe](https://github.com/chvdbhcx-del/hivo-threads/releases/latest/download/HivoThreads-setup.exe). The installer is not signed: if SmartScreen warns, choose "More info", then "Run anyway". It installs for the current user, no administrator rights needed. The app finds new versions itself and installs them with one click (0.1.0 has to be updated by hand once).
 
 ## What it adds to Threads
 

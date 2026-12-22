@@ -2,7 +2,7 @@
 
 [package]
 name = "hivothreads"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 rust-version = "1.85"
 description = "Hivo Threads: several Threads (www.threads.com) accounts, each in its own persistent WebView2 profile"
@@ -17,6 +17,7 @@ serde_json = "1"
 url = "2"
 # New versions (src/update.rs) and the exits' IP check: rustls HTTPS.
 ureq = { version = "2", default-features = false, features = ["tls", "json", "socks-proxy"] }
+minisign-verify = "0.2"
 sha2 = "0.10"
 # the password of «Блокировка» (src/lock.rs)
 pbkdf2 = { version = "0.12", default-features = false, features = ["hmac"] }

@@ -179,10 +179,7 @@ function render() {
   const u = snap.update;
   if (u && upd.hidden && !hvReduced()) upd.animate([{ opacity: 0, scale: '0.6' }, { opacity: 1, scale: '1' }], { duration: 260, easing: 'cubic-bezier(0.25, 1, 0.5, 1)' });
   upd.hidden = !u;
-  if (u) {
-    upd.title = `Скачать ${u.version} (сборка ${u.build})`;
-    upd.setAttribute('aria-label', `Скачать обновление ${u.version}`);
-  }
+  setInstallBusy(installBusy);
   movePill();
 }
 
@@ -277,8 +274,23 @@ settingsBtn.addEventListener('click', () => {
   if (snap.panel_open && !snap.accounts.length) return;
   invoke(snap.panel_open ? 'panel_close' : 'panel_open', {});
 });
-// the release page opens in the browser; the dialog about it lives in the settings panel
-upd.addEventListener('click', () => { if (snap.update) say('install'); });
+// The download state is shared with the settings page through the 'install-busy' event,
+// so both controls agree and the update cannot be started twice.
+let installBusy = false;
+function setInstallBusy(on) {
+  installBusy = !!on;
+  if (installBusy) upd.setAttribute('aria-disabled', 'true'); else upd.removeAttribute('aria-disabled');
+  upd.querySelector('.f-title').textContent = installBusy ? 'Загрузка…' : 'Установить';
+  upd.setAttribute('aria-label', installBusy ? 'Загрузка обновления…' : snap.update ? `Установить обновление ${snap.update.version}` : 'Установить обновление');
+  if (installBusy) upd.setAttribute('aria-busy', 'true'); else upd.removeAttribute('aria-busy');
+  upd.title = installBusy ? 'Загрузка обновления…'
+    : snap.update ? `Установить ${snap.update.version} (сборка ${snap.update.build})` : '';
+}
+// the install dialog and progress live in the settings panel (it tells this tile through 'install-busy')
+upd.addEventListener('click', () => {
+  if (installBusy || !snap.update) return;
+  say('install');
+});
 // the update tile pulses 3 times only; returning to the window reminds again, at most once an hour
 let lastPulse = Date.now();
 window.addEventListener('focus', () => {
@@ -296,6 +308,7 @@ listen('state', (e) => {
   // the last account was removed from the rail menu: show the settings empty screen, not a blank pane
   if (had && !snap.accounts.length && !snap.panel_open) invoke('panel_open', {});
 });
+listen('install-busy', (e) => setInstallBusy(e.payload));
 listen('notice', (e) => { if (!snap.panel_open) say('notice:' + e.payload); });
 listen('menu', ({ payload: { action, id } }) => {
   if (action === 'remove' && snap.accounts.some((x) => x.id === id)) say('remove:' + id);

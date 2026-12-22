@@ -277,13 +277,13 @@ function renderSettings() {
   document.querySelectorAll('.dep').forEach((d) => { d.classList.toggle('off', !s[d.dataset.dep]); d.inert = !s[d.dataset.dep]; });
   $('#ver').textContent = `Hivo Threads ${snap.version} · сборка\u00a0${snap.build}`;
   $('#install').hidden = !snap.update;
-  // the newest version is already known: checking again only competes with 'Скачать'
+  // the newest version is already known: checking again only competes with 'Установить'
   const chk = $('#check');
   if (snap.update && document.activeElement === chk) { chk.hidden = true; $('#install').focus(); }
   chk.hidden = !!snap.update;
   if (snap.update) {
     $('#updState').textContent = `Доступна версия ${snap.update.version} · сборка\u00a0${snap.update.build}`;
-    $('#install').setAttribute('aria-label', `Скачать обновление ${snap.update.version}`);
+    if (!installBusy) $('#install').setAttribute('aria-label', `Установить обновление ${snap.update.version}`);
   }
 }
 
@@ -375,10 +375,27 @@ $('#check').addEventListener('click', () => {
   checkTimer = setTimeout(checkDone, 20000);
   invoke('update_check').catch((e) => { checkDone(); toast(String(e), { error: true }); });
 });
+// Shared with the rail's update tile through the 'install-busy' event.
+let installBusy = false;
+function setInstallBusy(on) {
+  installBusy = !!on;
+  const btn = $('#install');
+  setBusyLock(btn, installBusy);
+  btn.textContent = installBusy ? 'Загрузка…' : 'Установить';
+  btn.setAttribute('aria-label', installBusy ? 'Загрузка обновления…' : snap?.update ? `Установить обновление ${snap.update.version}` : 'Установить обновление');
+  if (installBusy) btn.setAttribute('aria-busy', 'true'); else btn.removeAttribute('aria-busy');
+  setBusyLock($('#check'), installBusy || !!checkTimer);
+}
 $('#install').addEventListener('click', () => installNow());
 async function installNow() {
-  if (!snap.update || !(await hvAskInstall(snap.update))) return false;
-  try { await invoke('update_install'); } catch (e) { toast('Страница не открылась: ' + e, { error: true }); }
+  if (!snap.update || installBusy || !(await hvAskInstall(snap.update))) return false;
+  setInstallBusy(true);
+  emit('install-busy', true);
+  toast('Скачиваем и проверяем обновление…');
+  try { await invoke('update_install'); } catch (e) { toast('Обновление не установлено: ' + e, { error: true }); } finally {
+    setInstallBusy(false);
+    emit('install-busy', false);
+  }
   return true;
 }
 
@@ -394,6 +411,7 @@ document.querySelectorAll('label.row').forEach((l, i) => {
 let saveTold = '';
 const saveProblem = () => { const t = snap.save_problem || ''; if (t && t !== saveTold) toast(t, { error: true }); saveTold = t; };
 listen('state', (e) => { snap = e.payload; render(); saveProblem(); });
+listen('install-busy', (e) => setInstallBusy(e.payload));
 listen('notice', (e) => { checkDone(); toast(String(e.payload)); });
 listen('opened', () => enter());
 // The rail asks for things its narrow strip cannot show: a dialog or a message, here in the panel.
