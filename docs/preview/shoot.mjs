@@ -11,6 +11,7 @@ const ALL = {
   'desktop-main': { s: 'main-group' },
   'desktop-main-dark': { s: 'main-group', dark: true },
   'desktop-welcome': { s: 'settings-empty' },
+  'desktop-welcome-dark': { s: 'settings-empty', dark: true },
   'desktop-add-account': { s: 'settings-net', do: [['#add'], ['#addForm .add-name', 'Магазин 2'], ['#addForm .net-kind >> nth=2'], ['#addForm .net-field', PROXY]], el: '#addForm' },
   'desktop-proxy': { s: 'settings-net', el: '#net' },
   'desktop-proxy-dark': { s: 'settings-net', el: '#net', dark: true },
