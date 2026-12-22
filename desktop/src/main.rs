@@ -3425,7 +3425,8 @@ async fn update_install<R: Runtime>(webview: Webview<R>, app: AppHandle<R>) -> R
         .await
         .map_err(|e| e.to_string())??;
     std::process::Command::new(&path)
-        .args(["/P", "/R"])
+        // /UPDATE: without it an installer of the same version (a newer build) removes the app first
+        .args(["/P", "/R", "/UPDATE"])
         .spawn()
         .map_err(|e| format!("не удалось запустить установщик: {e}"))?;
     app.exit(0);
