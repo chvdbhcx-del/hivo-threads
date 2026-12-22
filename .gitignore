@@ -1,0 +1,4 @@
+/desktop/target
+/desktop/gen/schemas
+node_modules
+__pycache__

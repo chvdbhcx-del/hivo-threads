@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "ui",
+  "description": "Only our local pages (rail, settings panel, lock) talk to the app. Threads pages (remote) get no IPC.",
+  "windows": ["main"],
+  "webviews": ["rail", "panel", "lock"],
+  "permissions": ["core:event:default"]
+}

@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Hivo Threads preview</title>
+<style>html,body{margin:0;height:100%;overflow:hidden}body{display:flex;background:#000}
+#rail{width:72px;border:0;flex:none;height:100%}#pane{flex:1;border:0;height:100%}
+</style></head>
+<body><iframe id="rail" src="/ui/index.html"></iframe><iframe id="pane"></iframe>
+<script>
+// Window shell = what main.rs does natively: rail webview at x=0..72, account webview or settings panel to the right.
+const pane = document.getElementById('pane');
+function sync(s) {
+  const want = s.panel_open ? '/ui/settings.html' : s.active ? '/ui/demo.html#' + s.active : 'about:blank';
+  if (pane.dataset.src !== want) {
+    pane.dataset.src = want;
+    // an intent from the rail (remove / install / message) rides on the panel's URL, as in main.rs
+    const i = window.__HV.intent; window.__HV.intent = null;
+    pane.src = i && s.panel_open ? want + '#intent=' + encodeURIComponent(i) : want;
+  }
+  document.title = (() => { const n = s.accounts.reduce((t, a) => t + a.unread, 0); return n ? `(${n}) Hivo Threads` : 'Hivo Threads'; })();
+}
+window.__HV.onchange = sync; sync(window.__HV.state);
+</script></body></html>

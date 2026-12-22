@@ -1,0 +1,23 @@
+/* «Группы аккаунтов» (groups.js): each group is a block with its colour, name, accounts and notifications */
+.gr { padding: 0.25rem 0 0.5rem; }
+.gr + .gr { border-top: 1px solid var(--color-borders); }
+.gr.leaving { animation: collapse-out 200ms var(--ease-standard) both; pointer-events: none; }
+.gr-head { display: flex; align-items: center; gap: 0.25rem; padding: 0.25rem 1rem 0.25rem var(--gr-x, 1.5rem); }
+.gr-head .name { flex: 1; min-width: 0; margin: 0 0.25rem 0 0.375rem; font: inherit; font-weight: 600; font-size: 0.9375rem; color: var(--color-text);
+  background: none; border: 0; border-bottom: 1px solid transparent; padding: 0.375rem 0; outline: none; text-overflow: ellipsis; }
+.gr-head .name:hover { border-bottom-color: var(--color-borders-input, var(--color-borders)); }
+.gr-head .name:focus { border-bottom-color: var(--color-focus); }
+.gr-dot { position: relative; flex: none; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--c); cursor: pointer; overflow: hidden; }
+.gr-dot input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.gr-dot:focus-within { box-shadow: 0 0 0 2px var(--color-background), 0 0 0 4px var(--color-focus); }
+.gr-rm:hover { color: var(--color-error); }
+.gr-acc { display: flex; flex-wrap: wrap; gap: 0.375rem; padding: 0.25rem var(--gr-x, 1.5rem) 0.5rem; }
+.gr-chip { display: inline-flex; align-items: center; gap: 0.375rem; max-width: 100%; height: 1.875rem; padding: 0 0.75rem; border-radius: 999px;
+  font-size: 0.8125rem; font-weight: 500; color: var(--color-text-secondary); background: var(--color-background-secondary); cursor: pointer; }
+.gr-chip i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--c); }
+.gr-chip:hover { color: var(--color-text); }
+.gr-chip.on { color: var(--color-on-primary); background: var(--color-primary-fill); }
+.gr-chip b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.gr-chip i { flex: none; }
+.gr-chip.else { opacity: 0.6; }
+.gr .row { min-height: 3rem; }

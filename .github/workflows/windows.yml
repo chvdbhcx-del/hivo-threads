@@ -1,0 +1,141 @@
+# Hivo Threads (desktop/, Tauri 2): builds the Windows installer, installs and starts it on a clean Windows
+# behind a proxy with a login (tools/windows-check.ps1), and publishes it as `hivothreads-vX.Y.Z-build.N`.
+# Only main publishes; other branches and pull requests are built and checked.
+# The check's pictures of the screen go to the branch `ci-shots`.
+name: Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['desktop/**', 'tools/**', '.github/workflows/windows.yml', '!desktop/**/*.md']
+  pull_request:
+    paths: ['desktop/**', 'tools/**', '.github/workflows/windows.yml', '!desktop/**/*.md']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  HIVOTHREADS_BUILD: ${{ github.run_number }}
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: desktop
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: stable
+          targets: x86_64-pc-windows-msvc
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: desktop
+      - name: Tauri CLI
+        run: npm install -g @tauri-apps/cli@2
+      - name: Checks
+        run: |
+          cargo fmt --check
+          cargo clippy --release --locked -- -D warnings
+          cargo test --release --locked
+      - name: Build
+        run: tauri build --bundles nsis -- --locked
+      - name: Collect
+        run: |
+          VERSION=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Bad version '$VERSION'"; exit 1; }
+          mkdir -p ../out
+          echo "$VERSION" > ../out/version.txt
+          cp target/release/bundle/nsis/*-setup.exe ../out/HivoThreads-setup.exe
+          ls -l ../out
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows
+          path: out/*
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error
+
+  check:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: windows
+          path: dl
+      - name: Install, start, go through a proxy
+        shell: pwsh
+        run: ./tools/windows-check.ps1 -Setup dl/HivoThreads-setup.exe -Out shots
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: shots
+          path: shots/*
+          retention-days: 7
+
+  # runs none of the source's code
+  shots:
+    needs: check
+    if: always() && needs.check.result != 'skipped' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: shots
+          path: shots
+      - name: Keep the pictures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd shots
+          git init -q -b ci-shots
+          git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Windows check, run ${GITHUB_RUN_NUMBER}"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-shots
+
+  # Only this job publishes, and it runs none of the source's code
+  release:
+    needs: [build, check]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: windows
+          path: dl
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD: ${{ github.run_number }}
+        run: |
+          VERSION=$(cat dl/version.txt)
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Bad version '$VERSION'"; exit 1; }
+          cd dl
+          sha256sum HivoThreads-setup.exe > SHA256SUMS.txt
+          gh release create "hivothreads-v${VERSION}-build.${BUILD}" HivoThreads-setup.exe SHA256SUMS.txt --latest \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Hivo Threads ${VERSION}, сборка ${BUILD}" \
+            --notes "Несколько аккаунтов Threads в одном окне, у каждого свой вход и свой прокси или WireGuard.
+
+          **Windows 10/11 x64:** \`HivoThreads-setup.exe\`. Установщик не подписан: если SmartScreen ругается, нажмите «Подробнее» → «Выполнить в любом случае»."

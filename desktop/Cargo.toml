@@ -1,0 +1,44 @@
+[workspace]
+
+[package]
+name = "hivothreads"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Hivo Threads: several Threads (www.threads.com) accounts, each in its own persistent WebView2 profile"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2.12", features = ["unstable", "tray-icon"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2"
+# New versions (src/update.rs) and the exits' IP check: rustls HTTPS.
+ureq = { version = "2", default-features = false, features = ["tls", "json", "socks-proxy"] }
+sha2 = "0.10"
+# the password of «Блокировка» (src/lock.rs)
+pbkdf2 = { version = "0.12", default-features = false, features = ["hmac"] }
+getrandom = "0.2"
+tauri-plugin-notification = "2"
+# WireGuard per account (src/wg.rs): the tunnel runs inside the app (boringtun = WireGuard, smoltcp = TCP/IP
+# in user space), each account's browser goes through a local SOCKS5 server into its own tunnel. No driver,
+# no admin rights, nothing changes in the system's network.
+boringtun = { version = "0.6", default-features = false }
+smoltcp = { version = "0.12", default-features = false, features = ["std", "log", "medium-ip", "proto-ipv4", "proto-ipv6", "socket-tcp", "socket-udp", "socket-dns"] }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "time", "sync", "macros"] }
+base64 = "0.22"
+
+# The page process watchdog and the browser roots (src/main.rs). Same versions Tauri already uses.
+[target.'cfg(windows)'.dependencies]
+webview2-com = "0.39"
+
+[target.'cfg(any(windows, target_os = "linux", target_os = "macos"))'.dependencies]
+tauri-plugin-single-instance = "2.5"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

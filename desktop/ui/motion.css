@@ -1,0 +1,93 @@
+/* Hivo family motion presets, copied from alltginone host/src/styles/motion.gen.css (design/motion.json). Keep identical in WA, Max and Space. */
+/* Hivogram motion presets: put `hv-m-<name>` on an element (see design/MOTION.md). */
+/* fade: anything that only needs to come and go: overlays, frames, empty states, hints */
+.hv-m-fade { animation: hv-m-fade-in 200ms cubic-bezier(0.33, 1, 0.68, 1) both; }
+@keyframes hv-m-fade-in { from { opacity: 0; } }
+.hv-m-fade:is(.closing, .leaving, .hv-m-out), .closing .hv-m-fade.hv-m-nested { animation: hv-m-fade-out 200ms cubic-bezier(0.4, 0, 1, 1) forwards; pointer-events: none; }
+@keyframes hv-m-fade-out { to { opacity: 0; } }
+/* page: a full screen page over another (settings, a section, a chat on the phone): slides in from the end edge like Telegram, leaves the same way */
+.hv-m-page { animation: hv-m-page-in 300ms cubic-bezier(0.33, 1, 0.68, 1) both; }
+@keyframes hv-m-page-in { from { transform: translate3d(100%, 0, 0); } }
+.hv-m-page:is(.closing, .leaving, .hv-m-out), .closing .hv-m-page.hv-m-nested { animation: hv-m-page-out 300ms cubic-bezier(0.33, 1, 0.68, 1) forwards; pointer-events: none; }
+@keyframes hv-m-page-out { to { transform: translate3d(100%, 0, 0); } }
+/* under: the page that a `page` covers: shifts a little toward the start and dims, comes back when the page closes */
+.hv-m-under { animation: hv-m-under-in 300ms cubic-bezier(0.33, 1, 0.68, 1) both; }
+@keyframes hv-m-under-in { from { transform: translate3d(-25%, 0, 0); opacity: 0.6; } }
+.hv-m-under:is(.closing, .leaving, .hv-m-out), .closing .hv-m-under.hv-m-nested { animation: hv-m-under-out 300ms cubic-bezier(0.33, 1, 0.68, 1) forwards; pointer-events: none; }
+@keyframes hv-m-under-out { to { transform: translate3d(-25%, 0, 0); opacity: 0.6; } }
+/* slide: views inside one container (settings sections, tabs, folders): Web A slideFade, `back` for the way back */
+.hv-m-slide { animation: hv-m-slide-in 300ms cubic-bezier(0.25, 1, 0.5, 1) both; }
+@keyframes hv-m-slide-in { from { transform: translate3d(3rem, 0, 0); opacity: 0; } }
+.hv-m-slide.hv-m-back { animation-name: hv-m-slide-in-back; }
+@keyframes hv-m-slide-in-back { from { transform: translate3d(-3rem, 0, 0); opacity: 0; } }
+.hv-m-slide:is(.closing, .leaving, .hv-m-out), .closing .hv-m-slide.hv-m-nested { animation: hv-m-slide-out 300ms cubic-bezier(0.25, 1, 0.5, 1) forwards; pointer-events: none; }
+@keyframes hv-m-slide-out { to { transform: translate3d(-3rem, 0, 0); opacity: 0; } }
+.hv-m-slide:is(.closing, .leaving, .hv-m-out).hv-m-back, .closing .hv-m-slide.hv-m-nested.hv-m-back { animation-name: hv-m-slide-out-back; }
+@keyframes hv-m-slide-out-back { to { transform: translate3d(3rem, 0, 0); opacity: 0; } }
+/* side: a desktop island that opens next to the rail (Hivogram settings, side panels) */
+.hv-m-side { animation: hv-m-side-in 300ms cubic-bezier(0.25, 1, 0.5, 1) both; }
+@keyframes hv-m-side-in { from { transform: translate3d(-2rem, 0, 0); opacity: 0; } }
+.hv-m-side:is(.closing, .leaving, .hv-m-out), .closing .hv-m-side.hv-m-nested { animation: hv-m-side-out 300ms cubic-bezier(0.4, 0, 1, 1) forwards; pointer-events: none; }
+@keyframes hv-m-side-out { to { transform: translate3d(-2rem, 0, 0); opacity: 0; } }
+/* pop: menus, popovers, pickers, dropdowns: Web A Menu (grows from its origin) */
+.hv-m-pop { animation: hv-m-pop-in 150ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes hv-m-pop-in { from { transform: scale(0.85); opacity: 0; } }
+.hv-m-pop:is(.closing, .leaving, .hv-m-out), .closing .hv-m-pop.hv-m-nested { animation: hv-m-pop-out 200ms cubic-bezier(0.4, 0, 1, 1) forwards; pointer-events: none; }
+@keyframes hv-m-pop-out { to { transform: scale(0.85); opacity: 0; } }
+/* modal: dialogs and confirmations: Web A Modal */
+.hv-m-modal { animation: hv-m-modal-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes hv-m-modal-in { from { transform: translate3d(0, -1rem, 0); opacity: 0; } }
+.hv-m-modal:is(.closing, .leaving, .hv-m-out), .closing .hv-m-modal.hv-m-nested { animation: hv-m-modal-out 200ms cubic-bezier(0.4, 0, 1, 1) forwards; pointer-events: none; }
+@keyframes hv-m-modal-out { to { transform: translate3d(0, 1rem, 0); opacity: 0; } }
+/* rise: new information from below: notices, cards, toasts at the bottom, the call bar, a saved-state hint */
+.hv-m-rise { animation: hv-m-rise-in 250ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes hv-m-rise-in { from { transform: translate3d(0, 1rem, 0); opacity: 0; } }
+.hv-m-rise:is(.closing, .leaving, .hv-m-out), .closing .hv-m-rise.hv-m-nested { animation: hv-m-rise-out 200ms cubic-bezier(0.4, 0, 1, 1) forwards; pointer-events: none; }
+@keyframes hv-m-rise-out { to { transform: translate3d(0, 1rem, 0); opacity: 0; } }
+/* drop: new information from above: top toasts, banners, the update bar, incoming call card */
+.hv-m-drop { animation: hv-m-drop-in 250ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes hv-m-drop-in { from { transform: translate3d(0, -1rem, 0); opacity: 0; } }
+.hv-m-drop:is(.closing, .leaving, .hv-m-out), .closing .hv-m-drop.hv-m-nested { animation: hv-m-drop-out 200ms cubic-bezier(0.4, 0, 1, 1) forwards; pointer-events: none; }
+@keyframes hv-m-drop-out { to { transform: translate3d(0, -1rem, 0); opacity: 0; } }
+/* sheet: phone bottom sheets */
+.hv-m-sheet { animation: hv-m-sheet-in 300ms cubic-bezier(0.33, 1, 0.68, 1) both; }
+@keyframes hv-m-sheet-in { from { transform: translate3d(0, 100%, 0); } }
+.hv-m-sheet:is(.closing, .leaving, .hv-m-out), .closing .hv-m-sheet.hv-m-nested { animation: hv-m-sheet-out 300ms cubic-bezier(0.33, 1, 0.68, 1) forwards; pointer-events: none; }
+@keyframes hv-m-sheet-out { to { transform: translate3d(0, 100%, 0); } }
+/* zoom: a screen that takes over (lock screen, call screen, media): grows in slightly */
+.hv-m-zoom { animation: hv-m-zoom-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes hv-m-zoom-in { from { transform: translate3d(0, 1.5rem, 0) scale(0.96); opacity: 0; } }
+.hv-m-zoom:is(.closing, .leaving, .hv-m-out), .closing .hv-m-zoom.hv-m-nested { animation: hv-m-zoom-out 200ms cubic-bezier(0.4, 0, 1, 1) forwards; pointer-events: none; }
+@keyframes hv-m-zoom-out { to { transform: scale(1.04); opacity: 0; } }
+/* badge: counters, marks, chips, tags, status dots appearing or changing value */
+.hv-m-badge { animation: hv-m-badge-in 150ms cubic-bezier(0.34, 1.32, 0.64, 1) both; }
+@keyframes hv-m-badge-in { from { transform: scale(0); opacity: 0; } }
+.hv-m-badge:is(.closing, .leaving, .hv-m-out), .closing .hv-m-badge.hv-m-nested { animation: hv-m-badge-out 150ms cubic-bezier(0.4, 0, 1, 1) forwards; pointer-events: none; }
+@keyframes hv-m-badge-out { to { transform: scale(0); opacity: 0; } }
+/* row: a list row that appears or goes away: height opens/closes, content fades (Web A chat list); rows of one batch cascade by `stagger` */
+.hv-m-row { animation: hv-m-row-in 250ms cubic-bezier(0.25, 1, 0.5, 1) both; }
+@keyframes hv-m-row-in { from { opacity: 0; grid-template-rows: 0fr; } }
+.hv-m-row:is(.closing, .leaving, .hv-m-out), .closing .hv-m-row.hv-m-nested { animation: hv-m-row-out 250ms cubic-bezier(0.4, 0, 1, 1) forwards; pointer-events: none; }
+@keyframes hv-m-row-out { to { opacity: 0; grid-template-rows: 0fr; } }
+.hv-m-row { display: grid; grid-template-rows: 1fr; }
+.hv-m-row > * { min-height: 0; overflow: clip; }
+/* flash: something already on screen got new content (a value saved, a row updated): a short accent wash */
+.hv-m-flash { animation: hv-m-flash-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes hv-m-flash-in { from { background-color: var(--hv-accent-tint-strong, rgba(224, 134, 26, .18)); } }
+/* shake: wrong input (password, code, a refused action) */
+.hv-m-shake { animation: hv-m-shake-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes hv-m-shake-in { 25% { transform: translateX(-0.5rem); } 50% { transform: translateX(0.5rem); } 75% { transform: translateX(-0.25rem); } }
+.hv-m-stagger > [class*="hv-m-"]:nth-child(2) { animation-delay: 40ms; }
+.hv-m-stagger > [class*="hv-m-"]:nth-child(3) { animation-delay: 80ms; }
+.hv-m-stagger > [class*="hv-m-"]:nth-child(4) { animation-delay: 120ms; }
+.hv-m-stagger > [class*="hv-m-"]:nth-child(5) { animation-delay: 160ms; }
+.hv-m-stagger > [class*="hv-m-"]:nth-child(6) { animation-delay: 200ms; }
+.hv-m-stagger > [class*="hv-m-"]:nth-child(7) { animation-delay: 240ms; }
+.hv-m-stagger > [class*="hv-m-"]:nth-child(8) { animation-delay: 280ms; }
+.hv-m-stagger > [class*="hv-m-"]:nth-child(n + 9) { animation-delay: 320ms; }
+/* reduced motion: every preset is an instant change; page transitions off: only the page presets */
+:root.no-animations :is(.hv-m-fade, .hv-m-page, .hv-m-under, .hv-m-slide, .hv-m-side, .hv-m-pop, .hv-m-modal, .hv-m-rise, .hv-m-drop, .hv-m-sheet, .hv-m-zoom, .hv-m-badge, .hv-m-row, .hv-m-flash, .hv-m-shake),
+:root.no-page-transitions :is(.hv-m-page, .hv-m-under, .hv-m-slide, .hv-m-side) { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  :is(.hv-m-fade, .hv-m-page, .hv-m-under, .hv-m-slide, .hv-m-side, .hv-m-pop, .hv-m-modal, .hv-m-rise, .hv-m-drop, .hv-m-sheet, .hv-m-zoom, .hv-m-badge, .hv-m-row, .hv-m-flash, .hv-m-shake) { animation: none !important; }
+}

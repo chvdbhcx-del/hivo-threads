@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Настройки — Hivo Threads</title>
+<link rel="stylesheet" href="family.css">
+<link rel="stylesheet" href="hivo.css">
+<link rel="stylesheet" href="settings.css">
+<link rel="stylesheet" href="net.css">
+<link rel="stylesheet" href="pool.css">
+<link rel="stylesheet" href="groups.css">
+<link rel="stylesheet" href="motion.css">
+</head>
+<body>
+  <!-- the family's welcome (as Hivo Space): shown while there are no accounts yet -->
+  <section id="welcome" aria-labelledby="wTitle">
+    <img class="w-logo" src="logo.png" alt="">
+    <h1 id="wTitle">Hivo Threads</h1>
+    <p class="w-sub">Все ваши аккаунты Threads в одном окне</p>
+    <div class="w-feats">
+      <div class="w-f"><span class="w-ic" data-icon="shield"></span><b>Отдельный вход</b><span>У каждого аккаунта свои данные, как в разных браузерах</span></div>
+      <div class="w-f"><span class="w-ic" data-icon="moon"></span><b>Экономия памяти</b><span>Неактивные аккаунты спят, а счётчики обновляются по очереди</span></div>
+      <div class="w-f"><span class="w-ic" data-icon="bell"></span><b>Уведомления</b><span>С именем аккаунта, даже когда окно свёрнуто</span></div>
+      <div class="w-f"><span class="w-ic" data-icon="tunnel"></span><b>Свой прокси</b><span>Прокси или WireGuard отдельно для каждого аккаунта</span></div>
+    </div>
+    <button class="btn w-add ripple" id="wAdd">Добавить первый аккаунт</button>
+    <button class="btn ghost ripple" id="wRestore">Восстановить из резервной копии</button>
+    <p class="w-note">Откроется обычный сайт Threads, вход через Instagram, как в браузере.</p>
+  </section>
+  <header class="head">
+    <h1 class="hv-titled">Настройки</h1>
+    <button class="round ripple" id="close" title="Закрыть (Esc)"></button>
+  </header>
+  <main class="page" id="page" tabindex="-1">
+    <section class="card" id="accCard" style="--i:0">
+      <h2 data-icon="user" data-fam="user">Аккаунты</h2>
+      <div id="accounts"></div>
+      <p class="empty" id="noAcc" data-m="fade" hidden>Аккаунтов пока нет. Добавьте первый — откроется вход в Threads.</p>
+      <button class="row link ripple" id="add"><span class="ic" data-icon="plus"></span>Добавить аккаунт</button>
+      <div class="add-form" id="addForm" hidden></div>
+      <p class="hint">У каждого аккаунта свой постоянный профиль (куки, хранилище, база), вход сохраняется после перезагрузки.<span id="orderHint" data-m="fade"> Порядок меняется перетаскиванием в левой полосе или клавишами Alt+↑/↓ на выбранном аккаунте.</span></p>
+    </section>
+
+    <section class="card" id="groupsCard" style="--i:1">
+      <h2 data-icon="folder" data-fam="folder">Группы аккаунтов</h2>
+      <p class="hint">Например «Работа» и «Личное». На полосе появится кнопка «Группы»: выбранная группа оставляет на полосе только свои аккаунты. Остальные продолжают работать.</p>
+      <div id="grList" role="list" aria-label="Группы аккаунтов"></div>
+      <p class="empty" id="grNone" data-m="fade">Групп пока нет.</p>
+      <button class="row link ripple" id="grAdd"><span class="ic" data-icon="plus"></span>Добавить группу</button>
+    </section>
+
+    <section class="card" id="generalCard" style="--i:1">
+      <h2 data-icon="bell" data-fam="tune">Общие</h2>
+      <label class="row sw"><span><b>Уведомления</b><small>Когда в аккаунте, который сейчас не открыт, становится больше непрочитанного.</small></span><input type="checkbox" data-k="notifications"><i></i></label>
+      <label class="row sw"><span><b>Тихие часы</b><small>В это время уведомлений нет, счётчики обновляются.</small></span><input type="checkbox" data-k="quiet"><i></i></label>
+      <div class="dep n-hours" data-dep="quiet">
+        <label class="fld"><span>С</span><input type="text" class="net-field n-time" data-k="quiet_from" inputmode="numeric" maxlength="5" placeholder="22:00" autocomplete="off"></label>
+        <label class="fld"><span>До</span><input type="text" class="net-field n-time" data-k="quiet_to" inputmode="numeric" maxlength="5" placeholder="08:00" autocomplete="off"></label>
+      </div>
+      <label class="row sel"><span><b>Масштаб страниц Threads</b></span><select data-k="zoom" data-num>
+        <option value="80">80%</option><option value="90">90%</option><option value="100">100%</option><option value="110">110%</option><option value="125">125%</option><option value="150">150%</option></select></label>
+      <label class="row sw"><span><b>Запускать вместе с Windows</b></span><input type="checkbox" data-k="autostart"><i></i></label>
+      <label class="row sw"><span><b>Сворачивать в трей</b><small>Кнопка закрытия сворачивает окно к часам, аккаунты и уведомления продолжают работать. Выйти можно правым кликом по значку.</small></span><input type="checkbox" data-k="close_to_tray"><i></i></label>
+    </section>
+
+    <section class="card" id="lockCard" style="--i:1">
+      <h2 data-icon="lock" data-fam="lock">Блокировка</h2>
+      <p class="hint">Hivo Threads закрывается экраном с паролем при запуске, по кнопке с замком и когда вас долго нет. Аккаунты при этом работают, а уведомления показывают только имя аккаунта и число. Это блокировка экрана: данные Threads на диске она не шифрует.</p>
+      <div id="lockOn" hidden>
+        <label class="row sel"><span><b>Автоблокировка</b><small>Через сколько времени без окна Hivo Threads перед глазами оно заблокируется само.</small></span><select id="lockAuto">
+          <option value="0">Никогда</option><option value="1">1 мин</option><option value="5">5 мин</option><option value="15">15 мин</option><option value="60">1 ч</option><option value="240">4 ч</option></select></label>
+        <button class="row link ripple" id="lockNow"><span class="ic" data-icon="lock"></span>Заблокировать сейчас</button>
+        <button class="row link ripple" id="lockChange"><span class="ic" data-icon="edit"></span>Сменить пароль</button>
+        <button class="row link ripple" id="lockOff"><span class="ic" data-icon="close"></span>Выключить блокировку</button>
+      </div>
+      <button class="row link ripple" id="lockSet"><span class="ic" data-icon="plus"></span>Задать пароль</button>
+    </section>
+
+    <section class="card" id="sleepCard" style="--i:2">
+      <h2 data-icon="moon" data-fam="moon">Спящий режим</h2>
+      <label class="row sw"><span><b>Усыплять неактивные аккаунты</b><small>Экономит память: загружены только активный, последние и «Не усыплять». Спящие проверяются по очереди, счётчики обновляются. Для каждого аккаунта можно включить «Не усыплять».</small></span><input type="checkbox" data-k="sleep"><i></i></label>
+      <div class="dep" data-dep="sleep">
+        <label class="row sel"><span><b>Не усыплять последние</b></span><select data-k="keep_recent" data-num>
+          <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option><option value="8">8</option><option value="12">12</option></select></label>
+        <label class="row sel"><span><b>Усыплять после</b></span><select data-k="sleep_after_min" data-num>
+          <option value="2">2 мин</option><option value="5">5 мин</option><option value="10">10 мин</option><option value="30">30 мин</option><option value="60">1 ч</option></select></label>
+        <label class="row sel"><span><b>Проверять спящие каждые</b></span><select data-k="check_every_min" data-num>
+          <option value="5">5 мин</option><option value="10">10 мин</option><option value="15">15 мин</option><option value="30">30 мин</option><option value="60">1 ч</option></select></label>
+        <button class="row link ripple" id="checkNow"><span class="ic" data-icon="reload"></span>Проверить спящие сейчас</button>
+      </div>
+    </section>
+
+    <section class="card" style="--i:6" id="net">
+      <h2 data-icon="tunnel" data-fam="shield">Прокси и WireGuard</h2>
+      <p class="hint">Через что аккаунты выходят в интернет: напрямую, через прокси (SOCKS5 или HTTP, с логином) или через WireGuard. Можно задать для всего приложения и отдельно для любого аккаунта, в том числе до входа в Threads. Всё работает внутри Hivo Threads: Windows и другие программы этого не видят, права администратора не нужны.</p>
+      <div id="netApp"></div>
+      <h3 class="net-sub">Аккаунты</h3>
+      <div id="netList"></div>
+      <p class="empty" id="netNone" data-m="fade" hidden>Аккаунтов пока нет.</p>
+      <p class="hint">Если прокси или туннель не работает, аккаунт остаётся без сети, а не выходит в интернет напрямую.</p>
+    </section>
+
+    <section class="card" style="--i:6" id="pool">
+      <h2 data-icon="reload" data-fam="globe">Пул VPN и прокси</h2>
+      <p class="hint">Загрузите много выходов (конфиги WireGuard от Surfshark или другого VPN, либо список прокси): каждый аккаунт из пула получит свой выход, ни с кем не общий, и сам сменит его на другой через заданное число дней. Пока вы в этом аккаунте, смены не будет: она подождёт. Страница аккаунта перезагрузится, вход в Threads сохранится.</p>
+      <div class="pool-sum" id="poolSum" role="status"></div>
+      <div class="pool-btns">
+        <label class="btn ripple pool-file">Добавить файлы…<input type="file" id="poolFiles" accept=".conf,.txt,text/plain" multiple hidden></label>
+        <button class="btn ghost ripple" id="poolPasteBtn" aria-expanded="false">Вставить текстом</button>
+        <span class="net-sp"></span>
+        <button class="btn ghost ripple" id="poolCheckAll">Проверить IP</button>
+      </div>
+      <div class="pool-paste" id="poolPaste" data-m="drop" hidden>
+        <textarea id="poolList" rows="6" spellcheck="false" autocomplete="off" aria-label="Список прокси или конфиги WireGuard" placeholder="Прокси по одному в строке, страна через пробел по желанию:&#10;socks5://логин:пароль@1.2.3.4:1080 DE&#10;5.6.7.8:8000:логин:пароль NL&#10;&#10;или текст одного или нескольких конфигов WireGuard ([Interface] … [Peer] …)"></textarea>
+        <div class="net-line"><button class="btn ripple" id="poolListAdd">Добавить в пул</button><span class="net-sp"></span><button class="btn ghost ripple" id="poolListCancel">Отмена</button></div>
+      </div>
+      <p class="hint">Файлы: конфиги WireGuard .conf (можно выбрать сразу много) или .txt со списком прокси. Текстом: то же самое, просто вставьте.</p>
+      <p class="net-hint" id="poolMsg" aria-live="polite"></p>
+      <label class="row sel"><span><b>Менять выход</b><small id="poolNextHint">У каждого аккаунта в своё время, с разбросом до 6 часов, чтобы не все сразу.</small></span><select id="poolDays">
+        <option value="1">каждый день</option><option value="3">раз в 3 дня</option><option value="7">раз в неделю</option><option value="14">раз в 2 недели</option><option value="30">раз в месяц</option><option value="0">только вручную</option></select></label>
+      <label class="row sw"><span><b>Только в той же стране</b><small>Рекомендуется. Threads реже просит войти заново, если новый IP из той же страны, что и прежний. Если свободного выхода в этой стране нет, аккаунт остаётся на старом.</small></span><input type="checkbox" id="poolSame"><i></i></label>
+      <h3 class="net-sub">Аккаунты в пуле</h3>
+      <div id="poolAcc"></div>
+      <p class="empty" id="poolNoAcc" data-m="fade" hidden>Аккаунтов пока нет.</p>
+      <details class="pool-more" id="poolExitsBox" data-m="drop">
+        <summary id="poolExitsSum">Все выходы</summary>
+        <div id="poolExits"></div>
+        <div class="net-line pool-clear"><span class="net-sp"></span><button class="btn ghost ripple" id="poolClear">Очистить пул</button></div>
+      </details>
+      <details class="pool-more">
+        <summary>Как взять конфиги у Surfshark</summary>
+        <ol class="pool-help">
+          <li>Войдите на сайт Surfshark → <b>VPN</b> → <b>Manual setup</b> (ручная настройка) → <b>Desktop or mobile</b> → <b>WireGuard</b>.</li>
+          <li>Выберите «I don't have a key pair» и нажмите <b>Generate a new key pair</b>. Один ключ подходит ко всем серверам.</li>
+          <li>Нажмите <b>Choose location</b> и скачайте файл .conf для каждого нужного сервера. Чем больше серверов в одной стране, тем больше разных IP для смены.</li>
+          <li>Нажмите здесь «Добавить файлы…» и выберите все скачанные файлы сразу. Страна берётся из имени сервера (de-fra = Германия).</li>
+        </ol>
+        <p class="hint">У Surfshark нет программного способа выдавать конфиги, поэтому файлы скачиваются вручную один раз; дальше Hivo Threads меняет их между аккаунтами сам. Подойдут и конфиги других VPN (Mullvad, Proton, свой сервер), и обычные прокси. Адреса VPN-сервисов часто общие для многих людей; домашние или мобильные прокси Threads принимает спокойнее.</p>
+      </details>
+    </section>
+
+    <section class="card" id="storageCard" style="--i:6">
+      <h2 data-icon="shield" data-fam="folder">Файлы и память</h2>
+      <label class="row radio"><input type="radio" name="files" value="picker"><i></i><span><b>Только через окно выбора</b><small>Threads видит только файл, который вы сами выбрали, перетащили или вставили. Папки, доступ к диску и файловой системе закрыты.</small></span></label>
+      <label class="row radio"><input type="radio" name="files" value="off"><i></i><span><b>Полностью запретить</b><small>Кнопка «прикрепить» ничего не откроет, перетаскивание и вставка файлов игнорируются.</small></span></label>
+      <p class="hint">При смене режима страницы Threads перезагрузятся.</p>
+      <button class="row link ripple" id="downloads"><span class="ic" data-icon="folder"></span>Открыть папку загрузок (Загрузки\Hivo Threads)</button>
+    </section>
+
+    <section class="card" style="--i:6" id="backup">
+      <h2 data-icon="doc" data-fam="save">Резервная копия</h2>
+      <p class="hint">В файл записываются аккаунты (названия, цвета, порядок, «Не усыплять», прокси и WireGuard), группы и настройки. Входы в Threads в файл не попадают: на новом компьютере в каждый аккаунт нужно войти заново. Прокси записываются с паролями, поэтому храните файл как пароль.</p>
+      <div class="net-line bk-line"><button class="btn ripple" id="bkSave">Сохранить в файл</button><button class="btn ghost ripple" id="bkLoad">Восстановить из файла</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
+    </section>
+
+    <section class="card" id="updCard" style="--i:6">
+      <h2 data-icon="download" data-fam="download">Обновления</h2>
+      <div class="row"><span><b id="ver"></b><small id="updState">Проверяются автоматически раз в час.</small></span>
+        <button class="btn ripple" id="install" data-m="fade" aria-label="Скачать обновление" aria-describedby="updState" hidden>Скачать</button>
+        <button class="btn ghost ripple" id="check" aria-label="Проверить обновления" aria-describedby="updState">Проверить</button></div>
+    </section>
+
+    <p class="foot">Hivo Threads — неофициальный клиент. Работает через веб-версию www.threads.com.</p>
+  </main>
+  <div class="toast" id="toast" hidden></div>
+  <div id="sr" class="sr-only" role="status" aria-live="polite"></div>
+  <script src="icons.js"></script>
+  <script src="family-icons.js"></script>
+  <script src="settings.js"></script>
+  <script src="net.js"></script>
+  <script src="pool.js"></script>
+  <script src="switch.js"></script>
+  <script src="backup.js"></script>
+  <script src="lockset.js"></script>
+  <script src="groups.js"></script>
+  <script src="family-nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+/* Settings → «Пул VPN и прокси» (pool.js). Rows reuse net.css (.net-acc, .net-st); colours from hivo.css. */
+.pool-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; padding: 0.25rem 1.5rem 0.5rem; font-size: 0.8125rem; color: var(--color-text-secondary); }
+.pool-sum b { font-size: 0.9375rem; font-weight: 600; color: var(--color-text); margin-right: 0.25rem; }
+.cc { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.125rem 0.5rem; border-radius: 0.75rem; font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.02em; color: var(--color-primary-text); background: var(--color-primary-tint); white-space: nowrap; }
+.cc small { font-weight: 500; color: var(--color-text-secondary); }
+.cc.unk { color: var(--color-text-secondary); background: var(--color-background-secondary); }
+.pool-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.25rem 1.5rem 0.25rem; }
+.pool-file { display: inline-flex; align-items: center; gap: 0.375rem; cursor: pointer; }
+.pool-file:focus-within { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.pool-paste { padding: 0.5rem 1.5rem 0.25rem; animation: slide-up var(--duration-slide) var(--ease-slide); }
+.pool-paste textarea { box-sizing: border-box; width: 100%; min-height: 8rem; resize: vertical; color: var(--color-text); background: var(--color-background);
+  border: 1px solid var(--color-borders); border-radius: 0.75rem; padding: 0.5rem 0.75rem; outline: none;
+  font: 0.8125rem/1.45 ui-monospace, "Cascadia Mono", Consolas, monospace; transition: border-color var(--duration-state), box-shadow var(--duration-state); }
+.pool-paste textarea:focus { border-color: var(--color-focus); box-shadow: 0 0 0 3px var(--color-primary-tint); }
+.pool-paste textarea::placeholder { color: var(--color-text-secondary); opacity: 0.8; }
+#poolMsg { padding: 0 1.5rem; margin: 0.125rem 0 0.25rem; }
+#poolMsg:empty { display: none; }
+
+/* accounts */
+.pool-acc .net-top { gap: 0.75rem; }
+.pool-acc .net-st { flex-wrap: wrap; }
+.pool-acc .ip { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.75rem; color: var(--color-text); }
+.pool-acc .when { display: block; font-size: 0.75rem; color: var(--color-text-secondary); }
+.pool-acc .when.wait { color: var(--color-warning, #b26a00); }
+.pool-acc .sw { position: relative; display: flex; align-items: center; cursor: pointer; padding: 0.25rem; }
+.pool-acc .net-change[hidden] { display: none; }
+.pool-acc.off .net-mid { opacity: 0.7; }
+
+/* all exits */
+.pool-more { margin: 0.25rem 0 0; border-top: 1px solid var(--color-borders); }
+.pool-more summary { cursor: pointer; padding: 0.75rem 1.5rem; font-size: 0.875rem; font-weight: 500; color: var(--color-primary-text); list-style: none; display: flex; align-items: center; gap: 0.5rem; }
+.pool-more summary::-webkit-details-marker { display: none; }
+.pool-more summary::before { content: ''; width: 0.4rem; height: 0.4rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg); transition: transform var(--duration-state) var(--ease-standard); }
+.pool-more[open] summary::before { transform: rotate(45deg); }
+.pool-more summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.pool-exit { display: flex; align-items: center; gap: 0.625rem; padding: 0.375rem 1rem 0.375rem 1.5rem; font-size: 0.8125rem; min-height: 2.25rem; }
+.pool-exit .cc { min-width: 1.75rem; justify-content: center; }
+.pool-exit .nm { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.pool-exit .nm small { font-weight: 400; color: var(--color-text-secondary); margin-left: 0.375rem; }
+.pool-exit .ip { flex: none; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.75rem; color: var(--color-text-secondary); }
+.pool-exit .ip.bad { color: var(--color-error); font-family: inherit; }
+.pool-exit .who { flex: none; max-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text-secondary); }
+.pool-exit .who.taken { color: var(--color-success-text); }
+.pool-exit button { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; color: var(--color-text-secondary); }
+.pool-exit button:hover { background: var(--color-background-secondary); color: var(--color-error); }
+.pool-exit button .icon { width: 1rem; height: 1rem; }
+.pool-help { margin: 0; padding: 0 1.5rem 0.25rem 3rem; font-size: 0.8125rem; line-height: 1.5; color: var(--color-text); }
+.pool-help li { margin-bottom: 0.375rem; }
+.pool-clear { padding: 0.25rem 1rem 0.5rem; }
+@media (prefers-color-scheme: light) { .pool-exit .ip.bad { color: #c62828; } }
+@media (max-width: 560px) {
+  .pool-exit .ip, .pool-exit .who { display: none; }
+  .pool-btns .net-sp { display: none; }
+}

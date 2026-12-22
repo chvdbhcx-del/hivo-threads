@@ -1,0 +1,171 @@
+/* Rail = Web A folders sidebar, as in Hivogram, coloured like www.threads.com itself (light and dark) so
+   it reads as part of Threads, not a strip glued to it. */
+:root {
+  --rail-bg: #fafafa;
+  --rail-fg: #0a0a0a;
+  --rail-fg2: #5c5c5c;
+  --rail-fg3: #8a8a8a;
+  --rail-sep: #0000001f;
+  --rail-pill: #ffffff;
+  --rail-hover: #f0f0f0;
+  --rail-hover-fill: #0000000a;
+  --rail-focus: #000000;
+  --rail-accent: #000000;
+  --rail-fill: #000000;
+  --rail-on-fill: #ffffff;
+  --rail-mark: #808080;
+  --rail-pill-shadow: 0 1px 2px #0c0d0e14, 0 0 0 1px #0000001a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --rail-bg: #101010;
+    --rail-fg: #f3f5f7;
+    --rail-fg2: #b8b8b8;
+    --rail-fg3: #858585;
+    --rail-sep: #ffffff1f;
+    --rail-pill: #262626;
+    --rail-hover: #1c1c1c;
+    --rail-hover-fill: #ffffff12;
+    --rail-focus: #f3f5f7;
+    --rail-accent: #f3f5f7;
+    --rail-fill: #f3f5f7;
+    --rail-on-fill: #0a0a0a;
+    --rail-mark: #666666;
+    --rail-pill-shadow: none;
+  }
+}
+/* the right edge: a hairline like Threads' own panel borders */
+body { box-shadow: inset -1px 0 0 var(--rail-sep); }
+body { background: var(--rail-bg); color: var(--rail-fg); user-select: none; overflow: hidden; }
+.rail { display: flex; flex-direction: column; height: 100%; width: 72px; padding: 0.25rem 0 0.375rem; }
+.tabs-wrap { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.tabs { position: relative; flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.pill { position: absolute; z-index: 0; top: 0; left: 0.25rem; right: 0.25rem; height: 4.5rem; border-radius: 1.25rem;
+  background: var(--rail-pill); box-shadow: var(--rail-pill-shadow); pointer-events: none; opacity: 0;
+  transition: transform var(--duration-slide) var(--ease-slide), opacity var(--duration-state) var(--ease-standard); }
+.pill.on { opacity: 1; }
+.rail { position: relative; }
+.divider { flex: none; width: calc(100% - 1.5rem); height: 1px; margin: 0.25rem auto; background: var(--rail-sep); }
+
+.folder { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 0.375rem; align-items: center; justify-content: center;
+  width: 72px; min-height: 4.5rem; padding: 0.5rem 0.25rem; color: var(--rail-fg); border-radius: 1.25rem; outline: none; }
+.folder::before { content: ''; position: absolute; z-index: -1; inset: 0 0.25rem; border-radius: 1.25rem; opacity: 0; background: var(--rail-hover-fill);
+  transition: opacity var(--duration-state) var(--ease-standard); }
+.folder:hover::before { opacity: 1; }
+.folder.acct.active::before { opacity: 0; }
+/* the active section: the sliding #fpill under it (rail.js moveFeaturePill), no hover wash on top */
+.rail > .folder.active::before { opacity: 0; }
+.folder:focus-visible::before, .folder.acct.active:focus-visible::before { opacity: 1; box-shadow: inset 0 0 0 2px var(--rail-focus); }
+.tabs.more-below { -webkit-mask-image: linear-gradient(#000 calc(100% - 1.5rem), transparent); mask-image: linear-gradient(#000 calc(100% - 1.5rem), transparent); }
+.tabs.more-above:not(.more-below) { -webkit-mask-image: linear-gradient(transparent, #000 1.5rem); mask-image: linear-gradient(transparent, #000 1.5rem); }
+.tabs.more-above.more-below { -webkit-mask-image: linear-gradient(transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
+  mask-image: linear-gradient(transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent); }
+/* a chip at an edge: fully clear band under it, then the fade */
+.tabs.more-below.chip-below:not(.chip-above) { -webkit-mask-image: linear-gradient(#000 calc(100% - 3rem), transparent calc(100% - 1.5rem)); mask-image: linear-gradient(#000 calc(100% - 3rem), transparent calc(100% - 1.5rem)); }
+.tabs.more-above.chip-above:not(.chip-below) { -webkit-mask-image: linear-gradient(transparent 1.5rem, #000 3rem); mask-image: linear-gradient(transparent 1.5rem, #000 3rem); }
+.tabs.more-above.more-below.chip-below:not(.chip-above) { -webkit-mask-image: linear-gradient(transparent, #000 1.5rem, #000 calc(100% - 3rem), transparent calc(100% - 1.5rem));
+  mask-image: linear-gradient(transparent, #000 1.5rem, #000 calc(100% - 3rem), transparent calc(100% - 1.5rem)); }
+.tabs.more-above.more-below.chip-above:not(.chip-below) { -webkit-mask-image: linear-gradient(transparent 1.5rem, #000 3rem, #000 calc(100% - 1.5rem), transparent);
+  mask-image: linear-gradient(transparent 1.5rem, #000 3rem, #000 calc(100% - 1.5rem), transparent); }
+.tabs.more-above.more-below.chip-above.chip-below { -webkit-mask-image: linear-gradient(transparent 1.5rem, #000 3rem, #000 calc(100% - 3rem), transparent calc(100% - 1.5rem));
+  mask-image: linear-gradient(transparent 1.5rem, #000 3rem, #000 calc(100% - 3rem), transparent calc(100% - 1.5rem)); }
+.folder .rw { color: var(--rail-fg); }
+/* unread accounts scrolled out of view: a small chip at that edge of the list */
+.more-unread { position: absolute; z-index: 3; left: 0; right: 0; margin: 0 auto; display: grid; place-items: center;
+  width: 1.5rem; height: 1rem; padding: 0; border-radius: 999px; color: #fff; background: var(--color-badge); cursor: pointer;
+  box-shadow: 0 0 0 2px var(--rail-bg); animation: pop-in var(--duration-slide) var(--ease-slide); }
+.more-unread.down { bottom: 0.25rem; }
+.more-unread.up { top: 0.25rem; }
+.more-unread.muted { background: var(--color-badge-muted); }
+.more-unread:hover { filter: brightness(1.12); }
+.more-unread .icon { width: 0.75rem; height: 0.75rem; stroke-width: 2.6; }
+.f-icon { position: relative; display: flex; align-items: center; justify-content: center; min-width: 2.5rem; height: 2.5rem;
+  color: var(--rail-fg2); transition: color var(--duration-state) var(--ease-standard), transform 120ms var(--ease-standard); }
+.folder:active .f-icon { transform: scale(0.92); }
+.folder.active .f-icon, .folder.active .f-title, .folder:hover .f-icon { color: var(--rail-fg); }
+.f-icon .icon { width: 1.75rem; height: 1.75rem; }
+/* Hivo family rail icons (family-icons.js): filled, the same shapes in every Hivo app */
+.f-icon .icon.fam { width: 2rem; height: 2rem; fill: currentColor; stroke: none; }
+.f-title { display: block; max-width: 100%; overflow: hidden; font-size: 0.6875rem; font-weight: 500; line-height: 0.8125rem;
+  color: var(--rail-fg2); text-align: center; text-overflow: ellipsis; white-space: nowrap; transition: color var(--duration-state); }
+
+.acct { animation: pop-in var(--duration-slide) var(--ease-slide); cursor: pointer; }
+.avatar { position: relative; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  font-size: 0.9375rem; font-weight: 600; color: #fff; letter-spacing: 0.02em;
+  background: linear-gradient(rgba(255,255,255,.18), rgba(0,0,0,.08)), var(--c);
+  transition: background var(--duration-slide) var(--ease-standard), box-shadow var(--duration-state); }
+.avatar[data-len="3"] { font-size: 0.8125rem; letter-spacing: 0; }
+/* family: the current account is ringed in Hivo honey in every app */
+.folder.active .avatar { box-shadow: 0 0 0 2px var(--rail-pill), 0 0 0 4px var(--hv-honey); }
+.acct.asleep .avatar { filter: none; color: rgba(255, 255, 255, 0.9);
+  background: linear-gradient(rgba(0,0,0,.38), rgba(0,0,0,.38)), linear-gradient(rgba(255,255,255,.18), rgba(0,0,0,.08)), color-mix(in srgb, var(--c) 40%, #808080); }
+.acct.checking .avatar::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid transparent;
+  border-top-color: var(--rail-accent); animation: spin 1s linear infinite; }
+.badge { position: absolute; z-index: 2; top: -0.3rem; right: -0.6rem; min-width: 1.25rem; padding: 0.125rem 0.375rem; border-radius: 999px;
+  font-size: 0.6875rem; font-weight: 600; line-height: 1rem; text-align: center; color: #fff; background: var(--color-badge);
+  box-shadow: 0 0 0 2px var(--rail-bg); animation: badge-pop var(--duration-slide) var(--ease-slide); }
+.badge.wide { right: -0.6875rem; padding: 0.125rem 0.25rem; font-size: 0.6875rem; }
+.acct.asleep .badge { background: var(--color-badge-muted); }
+.mark { position: absolute; z-index: 2; right: -0.3rem; bottom: -0.25rem; display: grid; place-items: center; width: 1.125rem; height: 1.125rem;
+  border-radius: 50%; color: #fff; background: var(--rail-mark); box-shadow: 0 0 0 2px var(--rail-bg); animation: pop-in var(--duration-slide) var(--ease-slide); }
+.folder:not(.active):hover :is(.badge, .mark) { box-shadow: 0 0 0 2px var(--rail-hover); }
+.folder.active :is(.badge, .mark) { box-shadow: 0 0 0 2px var(--rail-pill); }
+.mark .icon { width: 0.7rem; height: 0.7rem; stroke-width: 2.4; }
+.mark.pin { left: -0.3rem; right: auto; color: var(--rail-on-fill); background: var(--rail-fill); }
+.mark.pin .icon { fill: currentColor; stroke-width: 1; }
+.add .f-icon { width: 2.5rem; border: 1.5px dashed var(--rail-fg3); border-radius: 50%; transition: border-color var(--duration-state), color var(--duration-state), transform 120ms; }
+.add:hover .f-icon { border-color: var(--rail-fg); }
+.add .f-icon .icon { width: 1.25rem; height: 1.25rem; }
+.add.cta .f-icon { border-style: solid; border-color: var(--rail-accent); background: var(--rail-fill); color: var(--rail-on-fill); }
+.add.cta .f-title { color: var(--rail-fg); }
+#settings[aria-disabled="true"] { cursor: default; }
+.upd .f-icon { width: 2.5rem; border-radius: 50%; color: #fff; background: var(--color-success); animation: pulse 2s ease-in-out 3; }
+.upd.again .f-icon { animation-name: pulse-again; }
+.upd .f-icon .icon { width: 1.25rem; height: 1.25rem; stroke-width: 2.4; }
+/* after the spinner rules: same specificity, so this must come later to win */
+@media (prefers-reduced-motion: reduce) {
+  .acct.checking .avatar::after { animation: none; border: 2px dotted var(--rail-fg2); opacity: 1; }
+}
+@keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(34, 176, 125, 0.25); } }
+@keyframes pulse-again { 50% { box-shadow: 0 0 0 6px rgba(34, 176, 125, 0.25); } }
+/* the accounts are what the rail is for: on a usual window (820 px) the tiles are a little lower, so 6 accounts fit
+   beside the buttons; lower still the avatars shrink, and the shortest windows drop the words of the buttons
+   (the names stay in aria-label/title) */
+@media (max-height: 1000px) {
+  .folder { min-height: 3.75rem; padding: 0.25rem; gap: 0.25rem; }
+  .f-icon { height: 2.25rem; }
+  .f-icon .icon.fam { width: 1.75rem; height: 1.75rem; }
+  .avatar { width: 2.25rem; height: 2.25rem; font-size: 0.875rem; }
+  .add .f-icon, .upd .f-icon { width: 2.25rem; }
+  .badge { top: -0.125rem; }
+  .mark { bottom: -0.125rem; }
+}
+@media (max-height: 700px) {
+  .folder { min-height: 3.25rem; gap: 0.125rem; }
+  .f-icon { height: 2rem; min-width: 2rem; }
+  .f-icon .icon.fam { width: 1.5rem; height: 1.5rem; }
+  .avatar { width: 2rem; height: 2rem; font-size: 0.8125rem; }
+  .add .f-icon, .upd .f-icon { width: 2rem; }
+  .badge { top: 0; right: -0.75rem; line-height: 0.875rem; }
+  .badge.wide { right: -0.875rem; }
+  .mark { bottom: 0; width: 1rem; height: 1rem; }
+  .divider { margin: 0.125rem auto; }
+}
+@media (max-height: 600px) {
+  .rail > .folder { min-height: 2.375rem; padding: 0.125rem 0.25rem; }
+  .rail > .folder .f-title { display: none; }
+}
+.folder.dragging { opacity: 0.35; }
+.folder.over::after { content: ''; position: absolute; top: 0; left: 1rem; right: 1rem; height: 3px; border-radius: 2px; background: var(--rail-accent); }
+.folder.over-after::after { content: ''; position: absolute; bottom: 0; left: 1rem; right: 1rem; height: 3px; border-radius: 2px; background: var(--rail-accent); }
+
+/* leaving: a removed account's tile, a cleared badge, a dropped mark shrink away (rail.js popOut / render) */
+.acct.leaving { animation: collapse-out 200ms var(--ease-standard) both; pointer-events: none; }
+.badge.leaving, .mark.leaving { animation: pop-out 160ms var(--ease-standard) both; }
+.pill { transition: transform var(--duration-slide) var(--ease-slide), height var(--duration-slide) var(--ease-slide), opacity var(--duration-state) var(--ease-standard); }
+/* «Группы»: the folder takes the colour of the group shown; a dot when the accounts left out have unread messages */
+.grp.on .f-icon { color: var(--c); }
+.grp.on .f-title { color: var(--rail-fg); }
+.grp.rest .f-icon::after { content: ''; position: absolute; top: 0.125rem; right: -0.125rem; width: 0.5rem; height: 0.5rem; border-radius: 50%;
+  background: var(--color-badge); box-shadow: 0 0 0 2px var(--rail-bg); }

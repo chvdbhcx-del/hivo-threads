@@ -1,0 +1,10 @@
+/* «Блокировка»: the page over the whole window while the app is locked (lock.html) */
+body.lock { display: grid; place-items: center; min-height: 100%; padding: 1rem; box-sizing: border-box; overflow: auto; color: var(--color-text); background: var(--color-background-secondary); user-select: none; }
+.lk { box-sizing: border-box; display: flex; flex-direction: column; align-items: stretch; gap: 0.5rem; width: min(22rem, 100%); padding: 2rem 1.75rem 1.75rem; text-align: center;
+  border-radius: var(--hv-radius-xl); background: var(--color-background); box-shadow: var(--hv-elev-2, 0 1px 3px rgba(0,0,0,.12)); animation: pop-in var(--duration-slide) var(--ease-slide); }
+.lk img { width: 4rem; height: 4rem; margin: 0 auto 0.5rem; }
+.lk h1 { margin: 0; font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+.lk > p:not(.hv-pass-note) { margin: 0 0 0.75rem; font-size: 0.875rem; line-height: 1.4; color: var(--color-text-secondary); }
+.lk .btn { width: 100%; min-height: 2.75rem; justify-content: center; }
+.lk.leaving { animation: fade-out 160ms var(--ease-standard) both; }
+@media (max-height: 480px) { .lk { padding: 1.25rem 1.75rem; } .lk img { width: 2.75rem; height: 2.75rem; margin-bottom: 0.25rem; } }
