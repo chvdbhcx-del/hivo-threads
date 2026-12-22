@@ -120,20 +120,28 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: src
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: windows
           path: dl
       - name: Release
         env:
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
           GH_TOKEN: ${{ github.token }}
           BUILD: ${{ github.run_number }}
         run: |
           VERSION=$(cat dl/version.txt)
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Bad version '$VERSION'"; exit 1; }
           cd dl
+          TAG="hivothreads-v${VERSION}-build.${BUILD}"
           sha256sum HivoThreads-setup.exe > SHA256SUMS.txt
-          gh release create "hivothreads-v${VERSION}-build.${BUILD}" HivoThreads-setup.exe SHA256SUMS.txt --latest \
+          # installed apps refuse a release without this signature: no key, no release
+          node ../src/tools/minisign.mjs SHA256SUMS.txt "$(printf 'timestamp:%s\tfile:SHA256SUMS.txt\ttag:%s' "$(date +%s)" "$TAG")"
+          gh release create "$TAG" HivoThreads-setup.exe SHA256SUMS.txt SHA256SUMS.txt.minisig --latest \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "Hivo Threads ${VERSION}, сборка ${BUILD}" \
             --notes "Несколько аккаунтов Threads в одном окне, у каждого свой вход и свой прокси или WireGuard.

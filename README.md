@@ -25,7 +25,7 @@
 |---|---|---|
 | **Windows** | Windows 10/11 x64 | [HivoThreads-setup.exe](https://github.com/chvdbhcx-del/hivo-threads/releases/latest/download/HivoThreads-setup.exe) |
 
-Установщик не подписан. Если SmartScreen ругается: «Подробнее» → «Выполнить в любом случае». Ставится в папку пользователя, права администратора не нужны. Старые сборки: [все релизы](https://github.com/chvdbhcx-del/hivo-threads/releases).
+Установщик не подписан. Если SmartScreen ругается: «Подробнее» → «Выполнить в любом случае». Ставится в папку пользователя, права администратора не нужны. Новые версии приложение находит само и ставит по кнопке «Установить» (версию 0.1.0 нужно один раз обновить вручную). Старые сборки: [все релизы](https://github.com/chvdbhcx-del/hivo-threads/releases).
 
 <p align="center"><img src="docs/screens/desktop-main.png" width="100%" alt="Hivo Threads на Windows: полоса аккаунтов слева, лента Threads справа"></p>
 

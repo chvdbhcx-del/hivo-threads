@@ -3411,9 +3411,9 @@ fn update_check<R: Runtime>(webview: Webview<R>, app: AppHandle<R>) -> Result<()
     Ok(())
 }
 
-/// Opens the page of the update found by `check_update` in the browser: the installer is there.
-#[tauri::command(async)]
-fn update_install<R: Runtime>(webview: Webview<R>, app: AppHandle<R>) -> Result<(), String> {
+/// Downloads, checks and starts the update found by `check_update`; the app quits after.
+#[tauri::command]
+async fn update_install<R: Runtime>(webview: Webview<R>, app: AppHandle<R>) -> Result<(), String> {
     from_ui(&webview)?;
     let found = app
         .state::<State>()
@@ -3421,8 +3421,14 @@ fn update_install<R: Runtime>(webview: Webview<R>, app: AppHandle<R>) -> Result<
         .lock_ok()
         .clone()
         .ok_or("Обновление не найдено")?;
-    let page: Url = update::page(&found).parse().map_err(|_| "Плохой адрес")?;
-    open_external(&page);
+    let path = tauri::async_runtime::spawn_blocking(move || update::download(&found))
+        .await
+        .map_err(|e| e.to_string())??;
+    std::process::Command::new(&path)
+        .args(["/P", "/R"])
+        .spawn()
+        .map_err(|e| format!("не удалось запустить установщик: {e}"))?;
+    app.exit(0);
     Ok(())
 }
 
