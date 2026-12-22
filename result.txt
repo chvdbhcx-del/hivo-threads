@@ -1,0 +1,4 @@
+ok: OK config.edge.skype.com:443 | OK scontent-sea5-1.cdninstagram.com:443 | OK scontent-sea5-2.cdninstagram.com:443 | OK scontent.cdninstagram.com:443 | OK scontent.xx.fbcdn.net:443 | OK static.cdninstagram.com:443 | OK www.instagram.com:443 | OK www.threads.com:443
+past1: 
+wrong: BAD LOGIN
+past2: 
