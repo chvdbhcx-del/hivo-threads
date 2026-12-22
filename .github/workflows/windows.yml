@@ -112,7 +112,7 @@ jobs:
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Windows check, run ${GITHUB_RUN_NUMBER}"
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-shots
 
-  # Only this job publishes, and it runs none of the source's code
+  # Only this job publishes. Of the source it runs only tools/minisign.mjs, which signs the checksums
   release:
     needs: [build, check]
     if: github.ref == 'refs/heads/main'

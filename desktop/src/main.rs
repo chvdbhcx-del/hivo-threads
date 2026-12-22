@@ -2184,7 +2184,7 @@ fn check_update<R: Runtime>(app: &AppHandle<R>, manual: bool) {
         if manual {
             let text = match result {
                 Ok(Some(u)) => format!(
-                    "Есть обновление: {} (сборка {}). Нажмите «Скачать».",
+                    "Есть обновление: {} (сборка {}). Нажмите «Установить».",
                     u.version, u.build
                 ),
                 Ok(None) => format!(
